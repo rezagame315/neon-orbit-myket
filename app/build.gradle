@@ -21,8 +21,8 @@ android {
         buildConfigField 'String', 'IAB_PUBLIC_KEY', '"MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCRGsqQ1lHKnt1h5bpVPcLWEUG2zQe8lwerjEzHv3UyCcLdA3RZCs8ZA/vOughJpmrEofXIfpW/MlywoC5iLF1b/QU+jG4tvWHPQ4uFmoKFv0LE8Amqyjt1O4aJcVYUB/Rx0MnYWlPoVANCEFt5X/eJ46tYzJrVm7kabQ3+BaJ0xwIDAQAB"'
         minSdk 21
         targetSdk 34
-        versionCode 3
-        versionName '1.2.0'
+        versionCode 6
+        versionName '1.3.1'
     }
     buildTypes {
         release {

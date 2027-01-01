@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
     }
     private void launchBuy(String sku) {
         try {
-            payHelper.launchPurchaseFlow(MainActivity.this, sku, PAY_REQ, (result, info) -> {
+            payHelper.launchPurchaseFlow(MainActivity.this, sku, (result, info) -> {
                 if (result.isSuccess() && info != null) {
                     final String soldSku = info.getSku();
                     payHelper.consumeAsync(info, (purchase, consumeResult) ->

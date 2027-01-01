@@ -86,18 +86,18 @@ body{font-family:Vazir,Tahoma,sans-serif;color:#eaf6ff;user-select:none;-webkit-
 window.__adRewardPending=false;
 window.__adRewardCoins=function(){
   if(window.AndroidAds && AndroidAds.showRewarded){window.__adRewardPending=true;AndroidAds.showRewarded();}
-  else{showToast('تبلیغ در این نسخه فعال نیست 🎬');}
+  else{window.__gameToast&&window.__gameToast('تبلیغ در این نسخه فعال نیست 🎬');}
 };
 window.__onAdReward=function(ok){
-  if(ok && window.__adRewardPending){coins+=20;saveShop();paintCoins();showToast('آفرین! +۲۰ سکه 🪙');sound('perfect');}
+  if(ok){window.__grantCoins&&window.__grantCoins(20);window.__gameToast&&window.__gameToast('آفرین! +۲۰ سکه 🪙');window.__gameSound&&window.__gameSound('perfect');}else{window.__gameToast&&window.__gameToast('سکه نگرفتی — تبلیغ کامل تماشا نشد 🎬');}
   window.__adRewardPending=false;
   // refresh coin line if visible
-  try{var el=document.querySelector('.coinLine');if(el)el.innerHTML='🪙 سکه‌های تو: '+fa(Math.floor(coins))+' &nbsp;•&nbsp; 🏆 رکورد: '+fa(Math.floor(best));}catch(e){}
+  try{var el=document.querySelector('.coinLine');if(el&&window.__coinLineText)el.innerHTML=window.__coinLineText();}catch(e){}
 };
 window.__onAdLoading=function(){showToast('تبلیغ در حال آماده‌شدن است… 🎬');};
 window.__onAdNotReady=function(){window.__adRewardPending=false;showToast('تبلیغ آماده نیست، کمی بعد دوباره تلاش کن ⏳');};
 var COIN_PACKS={'coins_1000':1000,'coins_5500':5500,'coins_15000':15000};
-window.__onPurchase=function(sku,ok){if(ok&&COIN_PACKS[sku]){coins+=COIN_PACKS[sku];saveShop();paintCoins();showToast('آفرین! +'+fa(COIN_PACKS[sku])+' سکه خریدی 🪙');sound('perfect');}else{showToast('خرید انجام نشد ⏳');}};
+window.__onPurchase=function(sku,ok){if(ok&&COIN_PACKS[sku]){window.__grantCoins&&window.__grantCoins(COIN_PACKS[sku]);window.__gameToast&&window.__gameToast('آفرین! سکه خریدی 🪙');window.__gameSound&&window.__gameSound('perfect');}else{window.__gameToast&&window.__gameToast('خرید انجام نشد ⏳');}};
 window.__buyCoins=function(sku){if(window.AndroidPay&&AndroidPay.buy){AndroidPay.buy(sku);}else{showToast('خرید فقط داخل اپ بازار/مایکت فعال است 📱');}};
 document.addEventListener('click',function(e){
   if(e.target && (e.target.id==='rewardBtn'||e.target.id==='rewardBtn2')){window.__adRewardCoins();}
@@ -126,6 +126,9 @@ try{best=+(localStorage.getItem('neonOrbitBest')||0)||0}catch(e){}
   const SHIP_COLORS=[['#8ff8ff','#eafcff','#ff5fd2'],['#ff5fd2','#ffe4f6','#fff'],['#ffc93c','#fff3d6','#ff8a00'],['#a855f7','#ede9fe','#ffc93c'],['#ffd700','#fff7cc','#ff3860'],['#38bdf8','#f1f5f9','#ef4444'],['#f97316','#ffffff','#38bdf8'],['#22d3ee','#111827','#f43f5e']];
   function saveShop(){try{localStorage.setItem('neonOrbitCoins',String(Math.floor(coins)));localStorage.setItem('neonOrbitOwned',JSON.stringify(ownedShips));localStorage.setItem('neonOrbitShip',String(curShip));}catch(e){}}
   function paintCoins(){const c=document.getElementById('coinHud');if(c)c.textContent=fa(Math.floor(coins));}
+  window.__grantCoins=function(n){coins+=n;saveShop();paintCoins();};
+  window.__gameToast=function(m){showToast(m);};
+  window.__gameSound=function(t){sound(t);};
 
 const SHIP=9, TOL=14, W0=2.2, WMAX=4.6;
 const wOf=i=>Math.min(WMAX,W0+i*0.05);

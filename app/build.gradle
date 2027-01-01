@@ -11,6 +11,9 @@ android {
     }
     namespace 'com.fateh.neonorbit'
     compileSdk 34
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         applicationId 'com.fateh.neonorbit'

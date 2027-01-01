@@ -97,10 +97,6 @@ public class MainActivity extends Activity {
             });
         } else super.onBackPressed();
     }
-    @Override protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (payHelper != null) payHelper.handleActivityResult(requestCode, resultCode, data);
-    }
     @Override protected void onDestroy() {
         if (payHelper != null) { try { payHelper.dispose(); } catch (Throwable ignored) {} payHelper = null; }
         super.onDestroy();

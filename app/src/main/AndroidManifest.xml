@@ -4,7 +4,7 @@
     <uses-permission android:name="${marketPermission}" />
     <queries><package android:name="${marketApplicationId}" /></queries>
     <application
-        android:label="نئون مدار"
+        android:label="مدار نئونی"
         android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
         <activity
